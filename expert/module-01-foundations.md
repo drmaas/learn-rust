@@ -102,7 +102,8 @@ There is no ternary operator because `if` already does the job.
 - `loop`, `while`, and `for x in 0..10` cover iteration. Ranges are iterators.
 - `break` and `continue` work as expected. `loop` can return a value with `break value;`.
 - A function returns its last expression. `return` is for early exits.
-- `match` is a preview this week; Module 1 Session 5 uses it properly.
+- An `enum` lists variants that can carry different data. `Option<T>` is `Some(T)` or `None`.
+- `match` handles enum variants and must cover every case. `if let` and `let ... else` handle one interesting variant.
 
 **Practice (25 min):**
 
@@ -121,13 +122,15 @@ fn fizzbuzz(n: u32) -> String {
 
 Predict `fizzbuzz(15)` and `fizzbuzz(7)` before running. Then run `cargo clippy -- -W clippy::pedantic`.
 
-The tested version is `examples/src/w1.rs::fizzbuzz`.
+Then match one `Option<u32>` with `match`, `if let`, and `let ... else`.
+
+Tested references: `examples/src/w1.rs::fizzbuzz` and `examples/src/w3.rs::optional_described_three_ways`.
 
 **Reflect (5 min):** Why does Rust use expressions instead of a ternary? How does that relate to exhaustive `match`?
 
 ---
 
-## Session 4 — Strings, slices, UTF-8
+## Session 4 — Strings, structs, and methods
 
 **Recall (5 min):** Write a one-line `if` expression that assigns a value. What does "blocks are expressions" mean?
 
@@ -144,10 +147,11 @@ A string literal such as `"hello"` has type `&'static str`. It lives in the bina
 - `+` on `String` takes a `&str` on the right.
 - `s.len()` counts bytes. `s.chars().count()` counts Unicode scalar values.
 - You cannot index a `String` with `s[0]`. The compiler explains why: UTF-8 characters have variable width.
+- A `struct` groups fields that exist together. Methods live in an `impl` block; `&self` borrows and `&mut self` mutates.
 
 **Practice (25 min):**
 
-Write a program that takes a name, builds a greeting with `format!`, prints the byte length and character count, and slices the first three characters. Try `s[0]` and read the error. Then try `&s[0..3]` on a string that contains a multi-byte character and read that error too.
+Define `Greeting { name: String }` with a `message(&self) -> String` method. Print the message's byte length and character count, and slice its first three characters. Try `s[0]` and read the error. Then try `&s[0..3]` on a string that contains a multi-byte character and read that error too.
 
 Tested helpers: `examples/src/w1.rs::greet`, `byte_len`, `char_count`, and `string_plus_str`.
 
@@ -155,19 +159,17 @@ Tested helpers: `examples/src/w1.rs::greet`, `byte_len`, `char_count`, and `stri
 
 ---
 
-## Session 5 — Structs, enums, pattern matching; integration
+## Session 5 — Data-modeling integration
 
 **Recall (5 min):** `String` vs `&str`: which owns its data? Which is a view? What does `s.len()` count?
 
 **Theory (10 min):**
 
-- A `struct` groups named fields. Methods live in an `impl` block. `&self` borrows; `&mut self` mutates.
-- An `enum` lists variants. Variants can carry data. This is closer to a sealed class hierarchy or a TypeScript discriminated union than to a Java enum.
-- `Option<T>` is an enum: `Some(T)` or `None`. It replaces null.
-- `match` must cover every case. Use `_` only when the remaining cases truly do not matter.
-- `if let` and `let ... else` are shortcuts for one interesting variant.
+Choose a struct when all fields exist together. Choose an enum when a value is one of several variants. Put invariant-preserving behavior in methods, and use exhaustive `match` when every variant matters. This session combines the control-flow, string, struct, and enum tools from Sessions 3–4.
 
-**Practice (25 min):**
+**Practice and checkpoint (25 min):**
+
+Spend about 10 minutes building the smallest complete version of this model, then spend 15 minutes on [Quiz 1](../quizzes/expert/module-01.md). Mark unanswered questions for spaced review.
 
 Build a small `Task` model:
 
@@ -193,15 +195,13 @@ impl Task {
 
 Then add a `describe(status: &Status) -> &'static str` function that uses `match`. Add a `Task::new` that rejects empty titles with `Option` or `Result`. Write three tests.
 
-Then port one small program you already know: a score classifier, a tip calculator, or a unit converter. Use a struct for the input and an enum for the result. Run `cargo clippy -- -W clippy::pedantic`.
+As an optional extension outside the 45-minute session, port one small program you already know: a score classifier, a tip calculator, or a unit converter. Use a struct for the input and an enum for the result. Run `cargo clippy -- -W clippy::pedantic`.
 
 The tested models are in `examples/src/w3.rs`: `Book`, `Message`, `UserId`, `Ticket`.
 
-**Integration checkpoint:**
+**Optional follow-up for a later recall block:**
 
-1. Take [Quiz 1](../quizzes/expert/module-01.md) closed-book.
-2. Redo the FizzBuzz exercise from memory.
-3. Check your "3 differences / 3 similarities" list from Session 1.
-4. Fill in the Module 1 checkpoint in `progress.md`.
+1. Redo one FizzBuzz case from memory.
+2. Check your "3 differences / 3 similarities" list from Session 1.
 
-**Reflect (5 min):** Which concept still feels like translation from Java/Python/TypeScript, and which one feels genuinely new?
+**Reflect (5 min):** Which concept still feels like translation from Java/Python/TypeScript, and which one feels genuinely new? Fill in the Module 1 checkpoint in `progress.md`.

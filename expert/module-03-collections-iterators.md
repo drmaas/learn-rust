@@ -136,9 +136,9 @@ A data pipeline has four stages: parse, filter, transform, aggregate. Each stage
 
 Keep the data model explicit. A struct with named fields is easier to test than a tuple.
 
-**Practice (25 min):**
+**Practice and checkpoint (25 min):**
 
-Build a log analyzer:
+Spend about 10 minutes building the smallest working vertical slice of this log analyzer, then spend 15 minutes on [Quiz 3](../quizzes/expert/module-03.md). Mark unfinished pipeline items and unanswered questions for spaced review.
 
 1. Read lines from a file or a string.
 2. Parse each line into `LogEntry { level, message }`.
@@ -151,11 +151,9 @@ Use iterators for every stage. Add unit tests for the parser and each aggregatio
 
 Tested reference: `examples/src/w5.rs::LogEntry`, `parse_log`, `count_errors`, `distinct_levels`, `most_common_word`.
 
-**Integration checkpoint:**
+**Optional follow-up for a later recall block:**
 
-1. Take [Quiz 3](../quizzes/expert/module-03.md) closed-book.
-2. Rewrite the word-frequency function from memory.
-3. Convert one `for` loop in your pipeline to an iterator chain, and one chain back to a loop. Which reads better?
-4. Fill in the Module 3 checkpoint in `progress.md`.
+1. Rewrite the core of the word-frequency function from memory.
+2. Convert one `for` loop in your pipeline to an iterator chain. Which reads better?
 
-**Reflect (5 min):** Where did the iterator chain make the code clearer, and where did it become show-off code?
+**Reflect (5 min):** Where did the iterator chain make the code clearer, and where did it become show-off code? Fill in the Module 3 checkpoint in `progress.md`.

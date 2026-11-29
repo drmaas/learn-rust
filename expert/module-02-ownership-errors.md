@@ -138,9 +138,9 @@ A small CLI combines everything from this module: ownership of arguments, borrow
 
 Keep `main` thin. Put logic in functions that return `Result`. Map errors to friendly messages at the boundary. Print to stderr for failures and exit with a nonzero status.
 
-**Practice (25 min):**
+**Practice and checkpoint (25 min):**
 
-Build a word-count CLI:
+Spend about 10 minutes building the smallest working vertical slice of this word-count CLI, then spend 15 minutes on [Quiz 2](../quizzes/expert/module-02.md). Mark unfinished CLI items and unanswered questions for spaced review.
 
 1. Read a path from `std::env::args`.
 2. Read the file with `std::fs::read_to_string`.
@@ -151,11 +151,9 @@ Build a word-count CLI:
 
 Tested reference: `examples/src/w4.rs::CliError`, `WordCount`, `count_text`, `word_count_from_file`.
 
-**Integration checkpoint:**
+**Optional follow-up for a later recall block:**
 
-1. Take [Quiz 2](../quizzes/expert/module-02.md) closed-book.
-2. Redo the borrowing exercise from Session 7 from memory.
-3. Explain why `first_word` needs no explicit lifetime but `longest` does.
-4. Fill in the Module 2 checkpoint in `progress.md`.
+1. Redo one case from the Session 7 borrowing exercise from memory.
+2. Explain why `first_word` needs no explicit lifetime but `longest` does.
 
-**Reflect (5 min):** Which borrow-checker error took the longest? Write the shortest decisive line and the fix in your error log.
+**Reflect (5 min):** Which borrow-checker error took the longest? Write the shortest decisive line and the fix in your error log. Fill in the Module 2 checkpoint in `progress.md`.

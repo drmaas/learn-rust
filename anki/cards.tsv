@@ -90,11 +90,11 @@ What does `#[tokio::main]` do?	Sets up the tokio runtime and runs your async mai
 `tokio::spawn` vs `thread::spawn`?	tokio::spawn creates a lightweight TASK on the runtime; thread::spawn creates an OS thread.	expert-m05
 What does `select!` do?	Waits on multiple futures and runs the code for whichever completes first (like Promise.race).	mastery-m04
 Why does Rust guarantee no data races?	The type system enforces Send/Sync at compile time — a data race is unrepresentable.	expert-m05
-What are the four powers of `unsafe`?	(1) Dereference raw pointers. (2) Call unsafe functions / FFI. (3) Access or mutate mutable statics. (4) Implement unsafe traits (Send/Sync).	mastery-m05
-Does `unsafe` disable the borrow checker?	No — it only grants the four powers. All safe rules still apply inside an unsafe block.	mastery-m05
+What are the five powers of `unsafe`?	(1) Dereference raw pointers. (2) Call unsafe functions / FFI. (3) Access or mutate mutable statics. (4) Implement unsafe traits. (5) Access union fields.	mastery-m05
+Does `unsafe` disable the borrow checker?	No — it only grants five specific powers. All safe rules still apply inside an unsafe block.	mastery-m05
 Why is dereferencing a raw pointer unsafe?	The pointer could be null, dangling, misaligned, or aliased — the compiler can't verify the invariants.	mastery-m05
 `CString` vs `CStr`?	CString = owned, NUL-terminated (built with `CString::new`, errors on embedded NUL). CStr = borrowed view into a C string.	mastery-m05
-What does `#[no_mangle]` do?	Prevents symbol name mangling so C can link to the function by its plain name.	mastery-m05
+What does `#[unsafe(no_mangle)]` do?	Prevents symbol name mangling so C can link to the function by its plain name. Rust 2024 requires the unsafe attribute form because exported symbols carry safety obligations.	mastery-m05
 What is a `cdylib`?	A C-compatible dynamic library (.so / .dll / .dylib) linkable from C, Python ctypes, or any FFI-capable language.	mastery-m05
 What is the safe-wrapper pattern?	Confine all `unsafe` to small, reviewed functions that expose a SAFE API — callers never touch unsafe.	mastery-m05
 Who frees memory returned from an extern "C" function?	Depends on the function's documented contract (caller or callee). Document the ownership in the wrapper's SAFETY comment.	mastery-m05
@@ -115,7 +115,7 @@ Why is the `Store` not wrapped in `Arc`?	There's exactly one owner (the app), sh
 Safest way to add FFI to an app?	Confine it to one small module using the safe-wrapper pattern, with a documented `// SAFETY:` comment.	mastery-m05
 What is the row-major index of pixel `(x, y)` in an RGBA8 raster?	`(y * width + x) * 4`.	mastery-m02
 What is the difference between straight and premultiplied alpha?	Straight stores color and alpha separately; premultiplied stores color already multiplied by alpha. Blending formulas differ.	mastery-m02
-What is the straight-alpha blend equation?	`out = src * src_a + dst * (1 - src_a)`, per channel.	mastery-m02
+What is the straight-alpha source-over equation?	`out_a = src_a + dst_a*(1-src_a)`; then `out_rgb = (src_rgb*src_a + dst_rgb*dst_a*(1-src_a))/out_a` when `out_a != 0`.	mastery-m02
 When is nearest-neighbor scaling the right choice?	Integer upscales and pixel art, where hard edges are wanted.	mastery-m02
 Why crop before resizing a tile grid?	Cropping reduces the pixels that need filtering; resizing the full grid wastes work on discarded pixels.	mastery-m02
 What is the cache key for a map tile?	Layer, zoom, tile x, and tile y.	mastery-m02

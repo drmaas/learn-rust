@@ -57,15 +57,16 @@ Implement:
 
 ```rust
 pub struct Raster {
-    pub width: u32,
-    pub height: u32,
-    pub pixels: Vec<u8>,
+    width: u32,
+    height: u32,
+    pixels: Vec<u8>,
 }
 ```
 
 Requirements:
 
 - Fallible constructor that checks `width * height * 4 == pixels.len()`.
+- Read-only `width()`, `height()`, and `pixels()` accessors so callers cannot break the constructor invariant.
 - `pixel(x, y) -> Option<[u8; 4]>` and `set_pixel`.
 - `blend_over` with a documented alpha model.
 - `crop`, `scale_nearest`, `scale_triangle`.

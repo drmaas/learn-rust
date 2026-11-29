@@ -140,9 +140,9 @@ A good library has a small public surface, explicit errors, and docs that show u
 
 Keep the core independent of the CLI. The CLI parses arguments, calls the core, and formats output. That separation makes the core testable and reusable.
 
-**Practice (25 min):**
+**Practice and checkpoint (25 min):**
 
-Build a small library crate plus CLI:
+Spend about 10 minutes building the smallest working vertical slice of this library plus CLI, then spend 15 minutes on [Quiz 4](../quizzes/expert/module-04.md). Mark unfinished items and unanswered questions for spaced review.
 
 - `Config` struct with validation.
 - `Error` enum with `thiserror`.
@@ -161,11 +161,9 @@ cargo doc --no-deps
 
 Tested reference: `examples/src/w7.rs::Config`, `serialize_config`, `deserialize_config`, `convert_temperature`.
 
-**Integration checkpoint:**
+**Optional follow-up for a later recall block:**
 
-1. Take [Quiz 4](../quizzes/expert/module-04.md) closed-book.
-2. Add one missing error-path test to your library.
-3. Explain the difference between `dyn Trait` and a generic parameter to a friend.
-4. Fill in the Module 4 checkpoint in `progress.md`.
+1. Add one missing error-path test to your library.
+2. Explain the difference between `dyn Trait` and a generic parameter to a friend.
 
-**Reflect (5 min):** What part of your public API would you change if another person had to use it tomorrow?
+**Reflect (5 min):** What part of your public API would you change if another person had to use it tomorrow? Fill in the Module 4 checkpoint in `progress.md`.

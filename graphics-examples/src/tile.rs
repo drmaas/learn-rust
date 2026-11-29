@@ -74,7 +74,7 @@ pub fn compose_tiles(
         let Some(tile) = tile else {
             continue;
         };
-        if tile.width != tile_size || tile.height != tile_size {
+        if tile.width() != tile_size || tile.height() != tile_size {
             return Err(RasterError::InvalidTile { index });
         }
         let column = index % window.span_x as usize;
@@ -86,8 +86,8 @@ pub fn compose_tiles(
             let destination_start =
                 ((origin_y + y) as usize * width as usize + origin_x as usize) * CHANNELS;
             let count = tile_size as usize * CHANNELS;
-            output.pixels[destination_start..destination_start + count]
-                .copy_from_slice(&tile.pixels[source_start..source_start + count]);
+            output.pixels_mut()[destination_start..destination_start + count]
+                .copy_from_slice(&tile.pixels()[source_start..source_start + count]);
         }
     }
 
@@ -133,7 +133,7 @@ mod tests {
             Some(solid([1, 1, 1, 255])),
         ];
         let output = compose_tiles(&window, 2, &tiles, [0, 0, 0, 255]).unwrap();
-        assert_eq!((output.width, output.height), (4, 4));
+        assert_eq!((output.width(), output.height()), (4, 4));
         assert_eq!(output.pixel(0, 0), Some([1, 0, 0, 255]));
         assert_eq!(output.pixel(3, 0), Some([0, 1, 0, 255]));
         assert_eq!(output.pixel(0, 3), Some([0, 0, 1, 255]));

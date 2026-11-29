@@ -59,7 +59,7 @@ Every Expert session uses the same 45-minute shape:
 | 15–40 min | **Practice**: write, predict, break, fix | Deliberate practice with the compiler as coach |
 | 40–45 min | **Reflect** in `progress.md` | Feynman technique; schedules the next review |
 
-Every fifth session is an integration exercise and a short quiz. Every module ends with a checkpoint, not a new concept.
+Every fifth session is an integration exercise and a short quiz. On those sessions, split the 25-minute practice block: about 10 minutes for integration and 15 minutes for the quiz. Every module ends with a checkpoint, not a new concept.
 
 ---
 

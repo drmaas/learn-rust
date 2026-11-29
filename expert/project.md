@@ -73,7 +73,7 @@ IDs should be unique. A simple approach is a timestamp in milliseconds, or a `ne
 ## Search and stats
 
 ```rust
-pub fn search(notes: &[Note], query: &str) -> Vec<&Note>;
+pub fn search<'a>(notes: &'a [Note], query: &str) -> Vec<&'a Note>;
 pub fn word_frequency(notes: &[Note]) -> Vec<(String, u32)>;
 ```
 

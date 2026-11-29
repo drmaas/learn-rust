@@ -74,7 +74,7 @@ Raw pointers do not have lifetimes or aliasing guarantees. `*const T` and `*mut 
 FFI crosses a boundary where Rust's guarantees stop.
 
 - `extern "C"` declares a foreign function.
-- `#[no_mangle]` exports a Rust function with a stable symbol name.
+- `#[unsafe(no_mangle)]` exports a Rust function with a stable symbol name. Rust 2024 requires the unsafe attribute form because duplicate exported symbols can violate safety assumptions.
 - C strings are null-terminated. `CStr` and `CString` handle the conversion.
 - Ownership must be explicit. Who frees the returned pointer?
 - `bindgen` generates bindings from a C header. Read the generated code; do not trust it blindly.
@@ -84,7 +84,7 @@ FFI crosses a boundary where Rust's guarantees stop.
 
 1. Call `libc::getpid` or `libc::strlen` through FFI.
 2. Write a safe wrapper with a documented contract.
-3. Export a Rust function with `#[no_mangle] pub extern "C"`.
+3. Export a Rust function with `#[unsafe(no_mangle)] pub extern "C"`.
 4. Call it from a tiny C program or a second Rust binary using `extern "C"`.
 5. Handle a null return and an error code.
 6. Write a test for the safe wrapper.
@@ -97,7 +97,7 @@ FFI crosses a boundary where Rust's guarantees stop.
 
 ## Session 4 — Profiling and performance
 
-**Recall (5 min):** What does `#[no_mangle]` do? Who owns a pointer returned from C?
+**Recall (5 min):** What does `#[unsafe(no_mangle)]` do? Who owns a pointer returned from C?
 
 **Theory (10 min):**
 

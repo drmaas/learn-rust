@@ -56,12 +56,34 @@ impl std::error::Error for RasterError {}
 /// An owned RGBA8 image in row-major order.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Raster {
-    pub width: u32,
-    pub height: u32,
-    pub pixels: Vec<u8>,
+    width: u32,
+    height: u32,
+    pixels: Vec<u8>,
 }
 
 impl Raster {
+    /// Width in pixels.
+    #[must_use]
+    pub fn width(&self) -> u32 {
+        self.width
+    }
+
+    /// Height in pixels.
+    #[must_use]
+    pub fn height(&self) -> u32 {
+        self.height
+    }
+
+    /// Read-only RGBA8 bytes in row-major order.
+    #[must_use]
+    pub fn pixels(&self) -> &[u8] {
+        &self.pixels
+    }
+
+    pub(crate) fn pixels_mut(&mut self) -> &mut [u8] {
+        &mut self.pixels
+    }
+
     /// Create a raster and validate the buffer length.
     pub fn new(width: u32, height: u32, pixels: Vec<u8>) -> Result<Self, RasterError> {
         if width == 0 || height == 0 {
@@ -122,7 +144,10 @@ impl Raster {
         let Some(index) = self.index(x, y) else {
             return false;
         };
-        self.pixels[index..index + CHANNELS].copy_from_slice(&color);
+        let Some(pixel) = self.pixels.get_mut(index..index + CHANNELS) else {
+            return false;
+        };
+        pixel.copy_from_slice(&color);
         true
     }
 
@@ -206,7 +231,7 @@ impl Raster {
         }
         let image = self.to_rgba_image().ok_or(RasterError::InvalidDimensions)?;
         let resized = imageops::resize(&image, width, height, imageops::FilterType::Triangle);
-        Ok(Self::from_rgba_image(resized))
+        Self::from_rgba_image(resized)
     }
 
     /// Convert to an `image::RgbaImage`.
@@ -216,14 +241,9 @@ impl Raster {
     }
 
     /// Take ownership of an `image::RgbaImage`.
-    #[must_use]
-    pub fn from_rgba_image(image: RgbaImage) -> Self {
+    pub fn from_rgba_image(image: RgbaImage) -> Result<Self, RasterError> {
         let (width, height) = image.dimensions();
-        Self {
-            width,
-            height,
-            pixels: image.into_raw(),
-        }
+        Self::new(width, height, image.into_raw())
     }
 }
 
@@ -349,7 +369,24 @@ mod tests {
     fn triangle_scale_preserves_size() {
         let raster = Raster::filled(2, 2, [50, 60, 70, 255]).unwrap();
         let scaled = raster.scale_triangle(4, 4).unwrap();
-        assert_eq!((scaled.width, scaled.height), (4, 4));
-        assert_eq!(scaled.pixels.len(), 64);
+        assert_eq!((scaled.width(), scaled.height()), (4, 4));
+        assert_eq!(scaled.pixels().len(), 64);
+    }
+
+    #[test]
+    fn image_conversion_rejects_zero_dimensions() {
+        let image = RgbaImage::new(0, 1);
+        assert_eq!(
+            Raster::from_rgba_image(image),
+            Err(RasterError::InvalidDimensions)
+        );
+    }
+
+    #[test]
+    fn blend_accounts_for_transparent_destination_alpha() {
+        assert_eq!(
+            blend_straight([255, 0, 0, 128], [0, 0, 255, 128]),
+            [170, 0, 85, 192]
+        );
     }
 }

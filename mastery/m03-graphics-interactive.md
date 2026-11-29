@@ -116,7 +116,7 @@ Add pan and zoom to your canvas:
 
 Then read `view.rs::RadarStage::draw` and `radar.rs::snapshot_transform`. Compare their transform math with yours.
 
-**Read:** `app.rs` — mouse events, scroll handling, `expand_radar`, `collapse_radar`, `apply_radar_size_change`. `mapload.rs` — the comment about the 16 ms cache paint and the settle path.
+**Read:** `app.rs` — `GESTURE_FRAME`, mouse events, scroll handling, `paint_gesture`, `schedule_settle`, and `apply_radar_size_change`. These contain the 16 ms coalescing and settle path.
 
 **Reflect (5 min):** What is the user-visible difference between recomposing every event and recomposing every 16 ms?
 

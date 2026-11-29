@@ -13,8 +13,8 @@ Check off each session after the reflection is written.
 - [ ] Session 1 — Cargo, first program, compiler errors
 - [ ] Session 2 — Variables, mutability, shadowing, primitives
 - [ ] Session 3 — Control flow, expressions, functions
-- [ ] Session 4 — Strings, slices, UTF-8
-- [ ] Session 5 — Structs, enums, pattern matching; integration
+- [ ] Session 4 — Strings, structs, and methods
+- [ ] Session 5 — Data-modeling integration
 
 ### Module 2 — Ownership and errors
 

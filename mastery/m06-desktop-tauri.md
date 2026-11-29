@@ -16,11 +16,13 @@ A Tauri app has three layers:
 
 1. **Core library.** Pure Rust. No Tauri imports. Testable with `cargo test`.
 2. **Application layer.** Tauri builder, state, commands, IPC, windows, and plugins.
-3. **Frontend.** HTML/CSS/JS or a framework. Calls commands through `window.__TAURI__.core.invoke`.
+3. **Frontend.** HTML/CSS/JS or a framework. Normally imports `invoke` from `@tauri-apps/api/core` and calls commands through it.
 
 The core owns behavior. The application layer owns wiring. The frontend owns presentation. When these blur, testing becomes hard and errors leak across the IPC boundary.
 
 Tauri v2 uses capabilities and permissions. A command is not callable from the frontend unless a capability allows it.
+
+The global `window.__TAURI__.core.invoke` form is only available when `app.withGlobalTauri` is enabled in `tauri.conf.json`. Prefer the package import unless the project intentionally enables that global API.
 
 **Practice (25 min):**
 

@@ -11,7 +11,7 @@ Each quiz has two sections:
 
 ## How to use it
 
-**Expert:** take one quiz at the end of each module, after Session 5, 10, 15, 20, 25, and 30. About 15–20 minutes.
+**Expert:** take one quiz at the end of each module, after Session 5, 10, 15, 20, 25, and 30. Timebox it to about 15 minutes inside that session's 25-minute practice block. Mark unanswered questions for the next spaced review rather than extending the session.
 
 **Mastery:** take one quiz at the end of each module. The quizzes are shorter; the project review carries more weight.
 

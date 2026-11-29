@@ -16,7 +16,7 @@ Lifetimes describe relationships, not durations. The compiler uses them to prove
 
 - **Variance** describes when a lifetime can be shortened. `&'long T` can be used as `&'short T`. `&mut T` is invariant in `T`.
 - **Higher-ranked trait bounds** express "for any lifetime": `for<'a> Fn(&'a str)`.
-- **`'static` bounds** mean a type contains no borrowed data. They do not mean the value lives forever.
+- **`T: 'static` bounds** mean `T` contains no non-`'static` borrows. A type can still contain a borrow such as `&'static str`; the bound does not mean a particular value lives forever.
 - **Trait object lifetimes** default in ways that surprise people. `Box<dyn Trait>` usually means `Box<dyn Trait + 'static>`.
 
 Most application code should avoid explicit lifetimes. When you need them, name the relationship in a comment.
@@ -53,7 +53,7 @@ GATs are useful for lending iterators, zero-copy views, and renderer abstraction
 1. Define a `FrameSource` trait with `type Frame<'a>` where the frame borrows from the source.
 2. Implement it for a buffer that returns `&[u8]`.
 3. Write a generic function that consumes any `FrameSource` and computes a checksum.
-4. Compare the generic version with a `Box<dyn FrameSource>` version. Which is easier to use? Which is easier to store in a collection?
+4. Try `Box<dyn FrameSource>` and read E0038: a trait with this GAT is not dyn-compatible. Then define an object-safe adapter such as `trait OwnedFrameSource { fn frame(&self) -> Vec<u8>; }` and compare its allocation and collection trade-offs with the generic version.
 
 **Read:** `crates/coldfront-core/src/radar.rs` — `Raster`, `MapViewport`, and the `Option<Vec<u8>>` tile slices. Consider how you would model a borrowed tile view without copying.
 

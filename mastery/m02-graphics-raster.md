@@ -25,8 +25,8 @@ The invariants matter:
 - `width * height * 4 == pixels.len()`.
 - Row-major order: pixel `(x, y)` starts at `(y * width + x) * 4`.
 - Alpha is usually straight (not premultiplied) in image files. Compositing needs a decision.
-- Blending straight alpha: `out = src * src_a + dst * (1 - src_a)`.
-- Blending premultiplied alpha: `out = src + dst * (1 - src_a)`.
+- Straight-alpha source-over first computes `out_a = src_a + dst_a * (1 - src_a)`, then `out_rgb = (src_rgb * src_a + dst_rgb * dst_a * (1 - src_a)) / out_a` when `out_a != 0`.
+- Premultiplied source-over uses `out_rgb = src_rgb + dst_rgb * (1 - src_a)` and the same output-alpha equation.
 
 Mixing the two models produces dark or bright halos. Pick one and document it.
 
@@ -142,7 +142,7 @@ Coldfront's `TileCache` stores optional bytes, tracks insertion order for denois
 4. Benchmark `compose_layers` for 416×220 and 1280×720 outputs with `criterion`.
 5. Profile one composition with `cargo flamegraph` if available.
 
-**Read:** `apps/cosmic-coldfront/src/mapload.rs` — `TileCache`, `TileKey`, `TileLayer`, `absorb`, `touch_denoise`, `touch_basemap`. Also read the comment about the 16 ms coalesced paint and the settle behavior.
+**Read:** `apps/cosmic-coldfront/src/mapload.rs` — `TileCache`, `TileKey`, `TileLayer`, `absorb`, `touch_denoise`, `touch_basemap`. For the 16 ms coalesced paint and settle behavior, read `apps/cosmic-coldfront/src/app.rs` around `GESTURE_FRAME`, `paint_gesture`, and `schedule_settle`.
 
 **Reflect (5 min):** Which cache decision would you change for a mobile device with less memory? What would break first?
 

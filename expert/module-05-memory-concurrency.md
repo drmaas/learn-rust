@@ -102,12 +102,13 @@ Async Rust is cooperative. A future is a state machine that returns `Poll::Pendi
 - `tokio::join!` waits for several futures.
 - `tokio::time::sleep` yields instead of blocking the thread.
 - Blocking work belongs in `spawn_blocking`, not on the async runtime.
+- Dropping an operation future stops that operation. Cancellation-safe code leaves recoverable state when a future stops between two `.await` points. One important exception: dropping Tokio's `JoinHandle` detaches its spawned task; call `abort` when you intend to cancel that task.
 
 Do not use async for CPU-bound work. Do not hold a `MutexGuard` across an `.await` unless you have thought carefully about it.
 
 **Practice (25 min):**
 
-Write an async function that sleeps and returns a number. Run two with `tokio::join!`. Spawn three tasks and collect their handles. Add a timeout with `tokio::time::timeout`.
+Write an async function that sleeps and returns a number. Run two with `tokio::join!`. Spawn three tasks and collect their handles. Add a timeout with `tokio::time::timeout`, then identify what state remains valid when the timed future is dropped.
 
 Then write a blocking file read and move it into `spawn_blocking`. Compare the async version using `tokio::fs`.
 
@@ -134,9 +135,9 @@ For a word counter:
 
 Threads are fine for CPU-bound counting. Async is fine for I/O-bound reading. Mixing both is possible, but keep the boundary explicit.
 
-**Practice (25 min):**
+**Practice and checkpoint (25 min):**
 
-Build a concurrent word counter:
+Spend about 10 minutes building the smallest working vertical slice of this concurrent word counter, then spend 15 minutes on [Quiz 5](../quizzes/expert/module-05.md). Mark unfinished variants and unanswered questions for spaced review.
 
 1. Read several files.
 2. Count words per file in parallel threads.
@@ -148,11 +149,9 @@ Then write an async version that reads files with `tokio::fs` and processes the 
 
 Tested reference: `examples/src/w9.rs::parallel_word_count_threads`.
 
-**Integration checkpoint:**
+**Optional follow-up for a later recall block:**
 
-1. Take [Quiz 5](../quizzes/expert/module-05.md) closed-book.
-2. Explain `Rc<RefCell<T>>` vs `Arc<Mutex<T>>` from memory.
-3. Rewrite the channel exercise with scoped threads.
-4. Fill in the Module 5 checkpoint in `progress.md`.
+1. Explain `Rc<RefCell<T>>` vs `Arc<Mutex<T>>` from memory.
+2. Rewrite the core channel loop with scoped threads.
 
-**Reflect (5 min):** Which concurrency model felt easier to reason about: channels, shared state, or async? Why?
+**Reflect (5 min):** Which concurrency model felt easier to reason about: channels, shared state, or async? Why? Fill in the Module 5 checkpoint in `progress.md`.

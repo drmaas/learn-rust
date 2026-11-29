@@ -172,10 +172,10 @@ Review is not re-reading. Review is retrieval, explanation, and one more small i
 
 Use the final quiz to find weak spots. Then read one real Rust file from a crate you use, such as `std::fs::read_to_string` or a small function in `serde`. Trace the types and error path.
 
-**Practice (25 min):**
+**Practice and checkpoint (25 min):**
 
-1. Take [Quiz 6](../quizzes/expert/module-06.md) closed-book.
-2. Run the full project verification:
+1. Spend 15 minutes on [Quiz 6](../quizzes/expert/module-06.md). Mark unanswered questions for spaced review.
+2. Use the remaining 10 minutes for verification. Start the automated checks together:
 
 ```bash
 cargo fmt --check
@@ -184,8 +184,8 @@ cargo test --workspace
 cargo doc --no-deps
 ```
 
-3. Do a manual test pass: add, list, get, delete, search, stats, and one failure of each.
-4. Fill in the Expert retrospective in `progress.md`.
+3. While they run, do a manual pass: add, list, get, delete, search, stats, and one representative failure. Record any unfinished checks for immediate follow-up.
+4. Fill in the Expert retrospective during the reflection block.
 5. If any exit criterion is unchecked, schedule the relevant module again.
 
 **Reflect (5 min):** What can you now read in Rust that looked impossible in Session 1? What still looks impossible?

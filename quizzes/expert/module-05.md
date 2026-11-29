@@ -39,7 +39,7 @@ fn main() {
 7. A channel is clearer when one owner should process messages in order and the sender does not need to read shared state. A mutex is simpler when many tasks need direct access to one value.
 8. `tokio::spawn` schedules a future on the tokio runtime and returns a `JoinHandle`. `std::thread::spawn` starts an OS thread. Async tasks are cooperative and may share a small number of OS threads.
 9. Blocking prevents the runtime from polling other tasks on that thread. Move the work to `spawn_blocking` or a dedicated thread pool.
-10. Dropping a future cancels it. Any cleanup must happen in `Drop` or in an explicit shutdown path. Cancellation safety depends on whether partial work can be retried.
+10. Dropping an operation future stops that operation. Any cleanup must happen in `Drop` or an explicit shutdown path, and cancellation safety depends on whether partial work can be retried. Dropping a Tokio `JoinHandle` is different: it detaches the spawned task, which keeps running unless it is aborted or the runtime shuts down.
 11. Example:
 
 ```rust
