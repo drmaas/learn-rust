@@ -76,7 +76,22 @@ impl Store {
     /// Returns [`ClipError::Io`] when the directory cannot be created.
     pub fn new(dir: PathBuf) -> Result<Store, ClipError> {
         std::fs::create_dir_all(&dir)?;
-        Ok(Store { dir, next_id: 1 })
+        let mut highest_id = 0;
+        for entry in std::fs::read_dir(&dir)? {
+            let path = entry?.path();
+            let Some(id) = path
+                .file_stem()
+                .and_then(std::ffi::OsStr::to_str)
+                .and_then(|stem| stem.parse::<u64>().ok())
+            else {
+                continue;
+            };
+            highest_id = highest_id.max(id);
+        }
+        let next_id = highest_id.checked_add(1).ok_or_else(|| {
+            std::io::Error::other("note id space exhausted; cannot allocate another id")
+        })?;
+        Ok(Store { dir, next_id })
     }
 
     fn path_for(&self, id: u64) -> PathBuf {
@@ -296,6 +311,21 @@ mod tests {
         s.save(&Note::new("a", "one").unwrap()).unwrap();
         s.save(&Note::new("b", "two").unwrap()).unwrap();
         assert_eq!(s.load_all().unwrap().len(), 2);
+    }
+
+    #[test]
+    fn reopened_store_allocates_a_new_id() {
+        let dir = tempfile::tempdir().unwrap();
+        let first_id = {
+            let mut store = Store::new(dir.path().to_path_buf()).unwrap();
+            store.save(&Note::new("first", "one").unwrap()).unwrap()
+        };
+        let mut reopened = Store::new(dir.path().to_path_buf()).unwrap();
+        let second_id = reopened.save(&Note::new("second", "two").unwrap()).unwrap();
+
+        assert_eq!(second_id, first_id + 1);
+        assert_eq!(reopened.load_all().unwrap().len(), 2);
+        assert_eq!(reopened.get(first_id).unwrap().unwrap().title, "first");
     }
 
     #[test]

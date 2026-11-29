@@ -1,69 +1,74 @@
 # Quiz Bank
 
-A reusable question bank for all 12 weeks, built on the same science as the course: **retrieval practice** and **spaced repetition**. The questions are harder than "re-read the chapter" — they make you produce answers, predict output, and write code from memory. That's the point.
+A reusable question bank for the Expert and Mastery tracks. The questions are built on retrieval practice: answer closed-book, then check the explanation and mark every miss.
 
-Each week file has two sections:
-1. **Questions** — answer these closed-book, in writing.
-2. **Answers & Explanations** — check after you've answered. Explanations tell you *why*, so a wrong answer becomes a lesson.
+Each quiz has two sections:
+
+1. **Questions** — answer these in writing before scrolling.
+2. **Answers and explanations** — check after you have answered. The explanation matters more than the letter of the answer.
 
 ---
 
 ## How to use it
 
-**When:** Take each week's quiz on the **weekend checkpoint** (or Friday), ~15–20 minutes. Then revisit *missed* questions on the spaced-repetition schedule below.
+**Expert:** take one quiz at the end of each module, after Session 5, 10, 15, 20, 25, and 30. Timebox it to about 15 minutes inside that session's 25-minute practice block. Mark unanswered questions for the next spaced review rather than extending the session.
 
-**The rules (from HOW-YOU-LEARN.md):**
-1. **No peeking.** Read the questions, write your answers *before* scrolling to the answers. The retrieval — even a wrong retrieval — is what builds memory.
-2. **Predict before you run.** For every "predict the output" question, write your guess down, then check. Don't run the code first.
-3. **Write, don't recite.** Typing answers forces the same muscle memory as typing code.
-4. **Mark your misses.** Keep a tally at the top of each quiz file (e.g., `Missed: Q3, Q7`) so your future self knows what to revisit.
+**Mastery:** take one quiz at the end of each module. The quizzes are shorter; the project review carries more weight.
 
-**Spaced-repetition schedule for missed questions:**
+**Rules:**
+
+1. **No peeking.** Write your answer before reading the key. A wrong retrieval is still useful.
+2. **Predict before running.** For code questions, write your guess before compiling.
+3. **Mark your misses.** Add `Missed: Q3, Q7` at the top of the quiz file.
+4. **Revisit on the spacing schedule.** +1 day, +3 days, +7 days, +14 days.
+
+When you miss a question, ask which module covered it and what your mental model got wrong. The quiz is a diagnostic, not a score.
+
+---
+
+## Expert quizzes
+
+| Quiz | Module | Questions |
+|------|--------|-----------|
+| [Module 1](expert/module-01.md) | Foundations | 12 |
+| [Module 2](expert/module-02.md) | Ownership and errors | 12 |
+| [Module 3](expert/module-03.md) | Collections, iterators, closures, generics | 12 |
+| [Module 4](expert/module-04.md) | Traits, modules, tests, docs | 12 |
+| [Module 5](expert/module-05.md) | Memory and concurrency | 12 |
+| [Module 6](expert/module-06.md) | Project and integration | 12 |
+
+## Mastery quizzes
+
+| Quiz | Module | Questions |
+|------|--------|-----------|
+| [M1](mastery/m01.md) | Advanced Rust and API design | 10 |
+| [M2](mastery/m02.md) | Graphics I: raster | 10 |
+| [M3](mastery/m03.md) | Graphics II: interactive and 3D | 10 |
+| [M4](mastery/m04.md) | Async and concurrency | 10 |
+| [M5](mastery/m05.md) | Systems | 10 |
+| [M6](mastery/m06.md) | Desktop and Tauri | 10 |
+
+**Total: 132 questions.**
+
+---
+
+## Question types
+
+- **Concept recall** — state the ownership rules, the borrowing rules, the cache key.
+- **Predict the output** — what prints, does it compile, why not.
+- **Design** — which error type, which ownership model, which layer.
+- **Write code** — a function, a test, a small struct.
+- **Read real code** — find the invariant in a Coldfront function.
+
+---
+
+## Spacing schedule for missed questions
 
 | Interval | Action |
 |----------|--------|
-| +1 day | Re-answer missed questions from memory |
-| +3 days | Re-answer again; for write-code questions, retype the solution |
-| +7 days | Re-answer; if you still miss one, re-read that week's section first |
-| +14 days | Re-answer; teach the concept to someone (or write it down) |
+| +1 day | Re-answer from memory |
+| +3 days | Re-answer; retype code answers |
+| +7 days | Re-answer; reread the module section if still wrong |
+| +14 days | Re-answer; explain the concept to someone else |
 
-**When you miss something, always ask:** *which week covered this, and what was my mental model wrong about?* Then go back to that week's file. The quizzes are a diagnostic, not a score.
-
----
-
-## Question types you'll see
-
-- **Concept recall** — "What are the three ownership rules?" (The foundation.)
-- **Predict the output** — code + "what prints?" (Builds "will this compile?" intuition.)
-- **Does this compile?** — code + "why or why not?" (The single highest-value question type in Rust.)
-- **Write code** — "Write a function that…" (Deliberate practice; type it out.)
-- **Map from your languages** — "How is a Rust `enum` different from a Java `enum`?" (Transfer.)
-
----
-
-## The bank at a glance
-
-| Quiz | Covers | Question count |
-|------|--------|----------------|
-| [week-01](week-01.md) | Syntax, types, control flow, Cargo | 12 |
-| [week-02](week-02.md) | Ownership, borrowing, lifetimes-lite | 12 |
-| [week-03](week-03.md) | Structs, enums, pattern matching | 12 |
-| [week-04](week-04.md) | Error handling | 12 |
-| [week-05](week-05.md) | Collections, iterators, functional style | 12 |
-| [week-06](week-06.md) | Traits, trait objects, closures | 12 |
-| [week-07](week-07.md) | Modules, crates, testing, docs | 12 |
-| [week-08](week-08.md) | Smart pointers, lifetimes, memory | 12 |
-| [week-09](week-09.md) | Concurrency & async | 12 |
-| [week-10](week-10.md) | FFI, unsafe, systems programming | 12 |
-| [week-11](week-11.md) | Reading OSS + Tauri | 12 |
-| [week-12](week-12.md) | Integrative (capstone prep) | 12 |
-
-**Total: 144 questions.**
-
----
-
-## Quick-start
-
-1. Finish Week 1 → on the weekend, open [week-01.md](week-01.md) and take the quiz.
-2. Mark your misses. Revisit them at +1/+3/+7/+14 days.
-3. Repeat each week. By Week 12, you'll have a personal map of everything you've retained — and everything to review before the capstone.
+The old 12-week quiz bank is preserved in [`archive/12-week/quizzes/`](../archive/12-week/quizzes/).

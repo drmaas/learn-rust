@@ -11,7 +11,6 @@ Output: rust_course.apkg — import into Anki via File > Import.
 
 import html
 import os
-import random
 
 import genanki
 
@@ -19,8 +18,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CARDS_TSV = os.path.join(HERE, "cards.tsv")
 OUTPUT = os.path.join(HERE, "rust_course.apkg")
 
-MODEL_ID = random.randrange(1 << 30, 1 << 31)
-DECK_ID = random.randrange(1 << 30, 1 << 31)
+# Stable IDs so re-importing an updated package updates the existing deck
+# instead of creating a duplicate. Do not change these after publishing.
+MODEL_ID = 1_706_000_001
+DECK_ID = 1_706_000_002
 
 CSS = """
 .card {
@@ -59,7 +60,7 @@ model = genanki.Model(
     css=CSS,
 )
 
-deck = genanki.Deck(DECK_ID, "Rust Course (12 weeks)")
+deck = genanki.Deck(DECK_ID, "Rust Course (Expert + Mastery)")
 
 
 def render(text: str) -> str:

@@ -26,7 +26,7 @@ pub fn raw_pointer_arithmetic() -> i32 {
 
 extern "C" {
     fn getpid() -> i32; // from libc (linked by default on Unix)
-    fn strlen(s: *const u8) -> usize;
+    fn strlen(s: *const std::ffi::c_char) -> usize;
 }
 
 /// Calling a foreign function is `unsafe`.
@@ -34,9 +34,9 @@ pub fn ffi_getpid() -> i32 {
     unsafe { getpid() }
 }
 
-/// `s` must be NUL-terminated — the caller guarantees it.
-pub fn ffi_strlen(s: &[u8]) -> usize {
-    unsafe { strlen(s.as_ptr()) }
+/// Return the byte length of a validated, NUL-terminated C string.
+pub fn ffi_strlen(s: &std::ffi::CStr) -> usize {
+    unsafe { strlen(s.as_ptr().cast()) }
 }
 
 /// `CString` is owned and NUL-terminated; it rejects embedded NUL bytes.
@@ -55,9 +55,9 @@ pub fn current_pid() -> u32 {
     unsafe { libc::getpid() as u32 }
 }
 
-/// The cdylib example's `add` — `#[no_mangle]` + `extern "C"` so C can link
-/// to it by its plain name. Testable as an ordinary function.
-#[no_mangle]
+/// The cdylib example's `add` — `#[unsafe(no_mangle)]` + `extern "C"` so C
+/// can link to it by its plain name. Testable as an ordinary function.
+#[unsafe(no_mangle)]
 pub extern "C" fn add(a: i32, b: i32) -> i32 {
     a + b
 }
@@ -83,8 +83,8 @@ mod tests {
 
     #[test]
     fn ffi_strlen_counts_bytes() {
-        let s = b"hello\0";
-        assert_eq!(ffi_strlen(s), 5);
+        let s = std::ffi::CString::new("hello").unwrap();
+        assert_eq!(ffi_strlen(&s), 5);
     }
 
     #[test]

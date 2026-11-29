@@ -1,78 +1,91 @@
-# Setup (one time, ~30–60 min)
+# Setup
 
-Do this *before* Week 1. You only do it once.
+Setup has two parts. Do the base setup before Expert. Do the Mastery setup only when you reach Mastery.
 
 ---
 
-## 1. Install the Rust toolchain (rustup)
+# Part 1 — Base setup (before Expert)
 
-`rustup` is the official installer and version manager (like `nvm` for Node). It gives you `rustc` (compiler), `cargo` (build system + package manager), and `rustup` (updater).
+About 30–60 minutes. One time.
+
+## 1. Install the Rust toolchain
+
+`rustup` installs and updates `rustc`, `cargo`, and the standard tools.
 
 ```bash
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-```
-
-Choose the default options. Then add it to your shell:
-
-```bash
 source "$HOME/.cargo/env"
 ```
 
 Verify:
 
 ```bash
-rustc --version   # e.g. rustc 1.8x.0 (2024 edition)
+rustc --version
 cargo --version
 ```
 
-Add the two tools you'll use constantly:
+Add the formatter and linter:
 
 ```bash
 rustup component add rustfmt clippy
 ```
 
-> **What's what:** `rustc` compiles. `cargo run` compiles *and* runs. `cargo fmt` formats your code. `cargo clippy` is a linter — a free expert code review. `cargo test` runs tests. `cargo doc` builds docs.
+What each tool does:
 
----
+- `rustc` compiles.
+- `cargo run` compiles and runs.
+- `cargo fmt` formats.
+- `cargo clippy` lints.
+- `cargo test` runs unit, integration, and doc tests.
+- `cargo doc` builds documentation.
 
-## 2. Editor: VS Code + rust-analyzer
+## 2. Editor
 
-Any editor works, but VS Code with the **rust-analyzer** extension is the smoothest path on Linux.
+VS Code with the **rust-analyzer** extension is the smoothest path on Linux. Error Lens and Even Better TOML are useful additions.
 
-1. Install VS Code.
-2. Install the **rust-analyzer** extension (the one by rust-lang).
-3. Optional but recommended: **Error Lens** (shows compiler errors inline) and **Even Better TOML** (for `Cargo.toml`).
+rust-analyzer is for navigation, hover docs, and inline errors. While learning, type code manually. Do not use autocomplete to write exercises.
 
-rust-analyzer gives you go-to-definition, find-references, type hints, and hover docs — essential for reading big codebases in Weeks 8–11.
-
-> **⚠️ Learning rule:** while *learning*, type code manually and don't rely on autocomplete. rust-analyzer is for *reading* and *navigation*, and for catching errors — not for writing your code for you.
-
----
-
-## 3. Sanity check: your first project
+## 3. First project
 
 ```bash
 cargo new hello
 cd hello
 cargo run
-# prints: Hello, world!
+cargo fmt
+cargo clippy
+cargo test
 ```
 
-Then try:
+If all five commands work, the base toolchain is ready.
 
-```bash
-cargo fmt        # formats
-cargo clippy     # lints (should be clean for hello world)
-cargo test       # runs the default test
-```
+## 4. Optional tools
 
-If all four work, the toolchain is ready. If `cargo new` complains about git, ignore it — it's cosmetic.
+- `cargo-edit` for `cargo add` on older toolchains. Modern Cargo includes `cargo add`.
+- `cargo-watch` for automatic rebuilds: `cargo install cargo-watch`.
+- Rust Playground: https://play.rust-lang.org for throwaway snippets.
+
+## 5. Start Expert
+
+Read [HOW-YOU-LEARN.md](HOW-YOU-LEARN.md), open [progress.md](progress.md), and start [expert/module-01-foundations.md](expert/module-01-foundations.md).
 
 ---
 
-## 4. Tauri Linux dependencies (needed for Week 12, install now so it's done)
+# Part 2 — Mastery setup
 
-Tauri uses the system webview on Linux, which needs WebKitGTK. On Debian/Ubuntu:
+Install this when you finish Expert. It is not needed for the 30-day track.
+
+## 1. Rust version
+
+Mastery uses current stable Rust. Coldfront's `rust-toolchain.toml` selects a version, and current libcosmic rejects compilers older than 1.93. Update before building Coldfront or libcosmic:
+
+```bash
+rustup update stable
+rustc --version
+```
+
+## 2. Tauri Linux dependencies
+
+Tauri uses the system webview. On Debian or Ubuntu:
 
 ```bash
 sudo apt update
@@ -87,30 +100,78 @@ sudo apt install libwebkit2gtk-4.1-dev \
   librsvg2-dev
 ```
 
-> **Note:** use `libwebkit2gtk-4.1-dev` (not `-4.0` — that's the old Tauri v1 package and isn't available on newer Ubuntu anyway). If you're on a non-Debian distro (Arch, Fedora), see the [Tauri prerequisites page](https://v2.tauri.app/start/prerequisites/).
+On other distributions, follow the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).
 
-You won't touch Tauri until Week 12, but installing this now means no surprises later.
+## 3. COSMIC and libcosmic dependencies
 
----
+Coldfront's applet links libcosmic and needs the system libraries from its CI job. On Debian or Ubuntu, that set includes Wayland, libxkbcommon, OpenSSL, fontconfig, FreeType, expat, Vulkan, libinput, gbm, udev, dbus, EGL, and GL. Install the development packages for your distribution. On Arch, the `base-devel` group plus the Wayland and graphics packages is usually enough.
 
-## 5. Optional but useful
+Also install `just`, which Coldfront uses as its command runner:
 
-- **`cargo-edit`** (lets you `cargo add` dependencies): `cargo install cargo-edit`. *(Modern cargo has `cargo add` built in — check with `cargo add --help` first.)*
-- **`cargo-watch`** (auto-recompile on save): `cargo install cargo-watch`.
-- **Rust Playground** (https://play.rust-lang.org) — great for throwing away tiny snippets without creating files (this is the "write tiny programs, throw them away" rule from the README).
+```bash
+cargo install just
+```
 
----
+Read `~/Projects/github/drmaas/coldfront/CONTRIBUTING.md` before building. The short version:
+
+```bash
+cd ~/Projects/github/drmaas/coldfront
+just applet build-release
+just applet run
+```
+
+Run those as your normal user, inside a Wayland session. Do not run Cargo through `sudo`.
+
+## 4. Graphics tools
+
+The graphics modules use the `image` crate and a benchmark harness. Add these when you start Module 2:
+
+```bash
+cargo install cargo-flamegraph
+cargo install cargo-criterion
+```
+
+The `graphics-examples/` crate already declares `image` and `criterion`. If you build your own project, add them with:
+
+```bash
+cargo add image
+cargo add --dev criterion
+```
+
+For the optional GPU extension, add `wgpu` and a shader toolchain. Keep it out of the core path until the CPU raster pipeline is working.
+
+## 5. Reference checkout
+
+The graphics modules refer to Coldfront at:
+
+```text
+~/Projects/github/drmaas/coldfront
+```
+
+Read it in place. Do not copy its code into the course repository. Coldfront is GPL-3.0; if you reuse code in your own project, keep the license or rewrite the implementation.
+
+Useful files:
+
+- `crates/coldfront-core/src/radar.rs` — raster, tiles, camera, compositing
+- `crates/coldfront-core/src/relief.rs` — heightfield and orthographic renderer
+- `apps/cosmic-coldfront/src/view.rs` — canvas programs and charts
+- `apps/cosmic-coldfront/src/app.rs` — application state, messages, subscriptions
+- `apps/cosmic-coldfront/src/mapload.rs` — tile cache and composition orchestration
+- `docs/architecture.md` — design constraints and radar section
 
 ## Common problems
 
 | Symptom | Fix |
 |---------|-----|
-| `cargo: command not found` | You didn't `source "$HOME/.cargo/env"` (or restart your terminal) |
-| `rustup` not recognized | Re-run the install script; add `~/.cargo/bin` to PATH |
+| `cargo: command not found` | Run `source "$HOME/.cargo/env"` or restart the shell |
+| `rustup` not recognized | Add `~/.cargo/bin` to `PATH` |
 | `clippy` not found | `rustup component add clippy` |
-| Compile is slow first time | Normal — it's building dependencies. Subsequent builds are fast |
 | `error: linker 'cc' not found` | Install build tools: `sudo apt install build-essential` |
+| libcosmic fails on an old compiler | `rustup update stable`; check `rustc --version` |
+| Applet cannot open a window | Run inside a Wayland session, not over plain SSH |
+| `sudo` cannot find Cargo | Build as your user; use `sudo` only for install/copy steps |
+| Slow first build | Normal. Dependencies compile once. |
 
 ---
 
-**Done?** Read [HOW-YOU-LEARN.md](HOW-YOU-LEARN.md), then start [weeks/week-01.md](weeks/week-01.md).
+Base setup done? Read [HOW-YOU-LEARN.md](HOW-YOU-LEARN.md), then start [expert/module-01-foundations.md](expert/module-01-foundations.md).

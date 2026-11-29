@@ -1,74 +1,127 @@
 # Progress Tracker
 
-This file is your daily log and spaced-repetition tracker. **Fill it in at the end of every session** (2–3 sentences). It's the single most effective tool in this course — it forces retrieval (the Feynman technique) and schedules your reviews.
+This file is your daily log and spaced-repetition tracker. Fill it in at the end of every session. The writing is the point: it forces retrieval and schedules the next review.
 
 ---
 
-## Weekly overview
+## Expert: 30-session checklist
 
-Check off weeks as you complete them (including the weekend checkpoint).
+Check off each session after the reflection is written.
 
-- [ ] Week 1 — Syntax, types, control flow, Cargo
-- [ ] Week 2 — Ownership, borrowing, lifetimes-lite
-- [ ] Week 3 — Structs, enums, pattern matching
-- [ ] Week 4 — Error handling
-- [ ] Week 5 — Collections, iterators, functional style
-- [ ] Week 6 — Traits, trait objects, closures
-- [ ] Week 7 — Modules, crates, testing, docs
-- [ ] Week 8 — Smart pointers, lifetimes deep dive, memory, unsafe-lite
-- [ ] Week 9 — Concurrency & async
-- [ ] Week 10 — FFI, unsafe, systems programming
-- [ ] Week 11 — Reading open source + Tauri deep dive
-- [ ] Week 12 — Capstone
+### Module 1 — Foundations
+
+- [ ] Session 1 — Cargo, first program, compiler errors
+- [ ] Session 2 — Variables, mutability, shadowing, primitives
+- [ ] Session 3 — Control flow, expressions, functions
+- [ ] Session 4 — Strings, structs, and methods
+- [ ] Session 5 — Data-modeling integration
+
+### Module 2 — Ownership and errors
+
+- [ ] Session 6 — Ownership, moves, `Copy`, `Clone`
+- [ ] Session 7 — Borrowing, `&` and `&mut`, NLL
+- [ ] Session 8 — Lifetimes, slices, `'static`
+- [ ] Session 9 — `Result`, `Option`, `?`, custom errors
+- [ ] Session 10 — File-processing CLI; integration
+
+### Module 3 — Collections and iterators
+
+- [ ] Session 11 — `Vec`, `HashMap`, `entry`
+- [ ] Session 12 — Iterators, adapters, consumers
+- [ ] Session 13 — Closures and captures
+- [ ] Session 14 — Generics and trait bounds
+- [ ] Session 15 — Data pipeline; integration
+
+### Module 4 — Traits and architecture
+
+- [ ] Session 16 — Traits, default methods, associated types
+- [ ] Session 17 — Trait objects, `dyn`, object safety
+- [ ] Session 18 — Modules, crates, workspaces
+- [ ] Session 19 — Tests, docs, `clippy --pedantic`
+- [ ] Session 20 — Library crate and CLI; integration
+
+### Module 5 — Memory and concurrency
+
+- [ ] Session 21 — `Box`, `Rc`, `RefCell`, `Arc`, `Mutex`
+- [ ] Session 22 — Lifetimes in practice, `Cow`, self-reference
+- [ ] Session 23 — Threads, channels, `Send`/`Sync`
+- [ ] Session 24 — Async/await and tokio basics
+- [ ] Session 25 — Concurrent word counter; integration
+
+### Module 6 — Expert project
+
+- [ ] Session 26 — Design and module layout
+- [ ] Session 27 — Core model, store, search
+- [ ] Session 28 — CLI, errors, tests
+- [ ] Session 29 — Docs, README, pedantic clippy
+- [ ] Session 30 — Final quiz, review, retrospective
+
+---
+
+## Mastery checklist
+
+- [ ] Module 1 — Advanced Rust and API design
+- [ ] Module 2 — Graphics I: raster and image pipeline
+- [ ] Module 3 — Graphics II: interactive rendering and 3D
+- [ ] Module 4 — Async and concurrency in depth
+- [ ] Module 5 — Systems: unsafe, FFI, performance
+- [ ] Module 6 — Desktop and Tauri
+- [ ] Module 7 — Mastery project
+- [ ] Mastery retrospective
 
 ---
 
 ## Daily log
 
-Copy this block for each session. Keep it short — 3 sentences max per section.
+Copy this block for each session. Keep each section to three sentences or fewer.
 
-```
-### Day: Week __, Day __ (date: ____)
+```text
+### Expert Session __ / Mastery Module __, Session __ (date: ____)
 
-**Recall quiz (2 min):** [write your answer BEFORE reading anything]
+**Recall (5 min):** [answer from memory before reading]
 
-**What I built / did:** [1-2 sentences]
+**What I built / did:** [1–2 sentences]
 
-**What confused me / errors I hit:** [be specific — this is gold for review]
+**What confused me / errors I hit:** [be specific]
 
-**Concept in my own words (Feynman):** [explain today's key idea as if to a smart friend]
+**Concept in my own words (Feynman):** [explain it to a smart friend]
 
 **Review schedule:** [ ] +1 day   [ ] +3 days   [ ] +7 days   [ ] +14 days
 ```
 
 ---
 
-## Spaced-repetition schedule
+## Spaced repetition
 
-When you learn a concept, review it at these intervals by **re-explaining it from memory** or **rewriting a small example**:
+Review a concept at these intervals by re-explaining it from memory or rewriting a small example.
 
 | Interval | Action |
 |----------|--------|
-| +1 day | Re-explain the concept in your own words (no looking) |
-| +3 days | Re-explain again; write a 5-line example from memory |
-| +7 days | Re-explain; solve a small exercise using it |
-| +14 days | Re-explain; teach it to someone (or write a blog-style note) |
+| +1 day | Re-explain the concept without looking |
+| +3 days | Re-explain; write a five-line example from memory |
+| +7 days | Re-explain; solve a small exercise that uses it |
+| +14 days | Re-explain; teach it in writing or to another person |
 
-**Concepts to track** (add your own as you go):
+**Concepts to track:**
 
-- [ ] Ownership: one owner, drop on scope exit (W2)
-- [ ] Moves vs copies (Copy types) (W2)
-- [ ] Borrowing rules: many `&` OR one `&mut` (W2)
-- [ ] Slices `&str` / `&[T]` (W2)
-- [ ] `Result<T,E>` and `?` (W4)
-- [ ] `match` exhaustiveness (W3)
-- [ ] Iterator combinators: `map`/`filter`/`fold` (W5)
-- [ ] Trait objects `dyn` vs generics (W6)
-- [ ] `Fn`/`FnMut`/`FnOnce` closures (W6)
-- [ ] `Arc<Mutex<T>>` (W9)
-- [ ] `async`/`await` + tokio (W9)
-- [ ] `unsafe` and raw pointers (W10)
-- [ ] FFI `extern "C"` (W10)
+- [ ] Ownership: one owner, drop on scope exit (E2)
+- [ ] Moves vs copies (E2)
+- [ ] Borrowing: many `&` or one `&mut` (E2)
+- [ ] Slices `&str` / `&[T]` (E2)
+- [ ] `Result<T,E>` and `?` (E2)
+- [ ] `match` exhaustiveness (E1)
+- [ ] Iterator combinators: `map`, `filter`, `fold` (E3)
+- [ ] Trait objects `dyn` vs generics (E4)
+- [ ] `Fn`/`FnMut`/`FnOnce` closures (E3)
+- [ ] `Arc<Mutex<T>>` (E5)
+- [ ] `async`/`await` and tokio (E5)
+- [ ] Raster buffers and alpha blending (M2)
+- [ ] Tile coordinates and camera transforms (M2)
+- [ ] Canvas `Program` and redraw budgets (M3)
+- [ ] Orthographic projection and lighting (M3)
+- [ ] Futures, `Pin`, and cancellation (M4)
+- [ ] Unsafe contracts and FFI boundaries (M5)
+- [ ] Tauri commands, state, and capabilities (M6)
 
 ---
 
@@ -77,26 +130,30 @@ When you learn a concept, review it at these intervals by **re-explaining it fro
 Fill this in as you learn. Writing the mapping forces transfer.
 
 | Concept | Java | Python | TypeScript | Rust |
-|---------|------|--------|-----------|------|
+|---------|------|--------|------------|------|
 | Immutable binding | `final int x` | — | `const x` | `let x` |
 | Mutable binding | `int x` | `x` | `let x` | `let mut x` |
 | Optional value | `Optional<T>` | `None` | `T \| undefined` | `Option<T>` |
 | Fallible operation | exceptions | exceptions | thrown error | `Result<T,E>` |
 | Interface | `interface` | ABC | `interface` | `trait` |
-| Class w/o inheritance | `class` | dataclass | `type` | `struct` |
+| Class without inheritance | `class` | dataclass | `type` | `struct` |
 | String | `String` | `str` | `string` | `String` / `&str` |
 | List comprehension | streams | `[x for x in ...]` | `.map().filter()` | iterator combinators |
 | Switch | `switch` | `match` | `switch` | `match` |
-| (add rows as you learn...) | | | | |
+| Image buffer | `BufferedImage` | Pillow image | `ImageData` | `Vec<u8>` + `Raster` |
+| 2D canvas | `Graphics2D` | — | Canvas 2D | `canvas::Frame` |
+| GPU pipeline | — | — | WebGL | wgpu |
+
+Add rows as you learn.
 
 ---
 
-## Error log (your greatest hits)
+## Error log
 
-Every time a borrow-checker error takes you >5 minutes, copy it here with the fix. After Week 3 you'll see patterns; after Week 8 you'll see how far you've come.
+Every time a borrow-checker error takes more than five minutes, copy it here with the fix. After Module 2 you will see patterns. After Module 5 you will see how far you have come.
 
-```
-### Error: [copy the message]
+```text
+### Error: [copy the shortest decisive line]
 **Where:** [file/line]
 **What I thought was wrong:**
 **What was actually wrong:**
@@ -106,10 +163,12 @@ Every time a borrow-checker error takes you >5 minutes, copy it here with the fi
 
 ---
 
-## Weekly checkpoint template
+## Module checkpoint template
 
-```
-### Week __ Checkpoint (date: ____)
+Use this at the end of every Expert module and every Mastery module.
+
+```text
+### Module __ Checkpoint (date: ____)
 
 **Recall questions (answer from memory, no looking):**
 1.
@@ -117,18 +176,39 @@ Every time a borrow-checker error takes you >5 minutes, copy it here with the fi
 3.
 
 **Exercise I redid from scratch:** [name]
-**Did it go faster than the first time?** [yes/no — if no, review again in 3 days]
+**Did it go faster than the first time?** [yes/no — if no, review again in three days]
 
-**One thing I now understand that I didn't at the start of the week:**
+**One thing I now understand that I did not at the start of the module:**
+
+**One thing I still cannot explain simply:**
 ```
 
 ---
 
-## End-of-course retrospective (Week 12)
+## Expert retrospective (Session 30)
 
-- [ ] I can read a large Rust codebase and trace a feature end-to-end
-- [ ] I can write idiomatic Rust with ownership, error handling, traits, iterators
-- [ ] I can use `unsafe`/FFI *with justification and safety documentation*
-- [ ] I can write async code with tokio
-- [ ] I have a tested, documented, `clippy --pedantic`-clean capstone project
-- [ ] I have (optionally) opened a PR to an open-source Rust project
+- [ ] I can read a core Rust crate and trace a feature end to end
+- [ ] I can write ownership-aware code without constant cloning
+- [ ] I can model data with structs, enums, and pattern matching
+- [ ] I can handle errors with `Result`, `?`, and custom error types
+- [ ] I can use iterators, closures, traits, and generics
+- [ ] I can write unit, integration, and doc tests
+- [ ] I can build a tested CLI with `clippy --pedantic` clean
+- [ ] I can use threads, channels, `Arc<Mutex<T>>`, and basic tokio
+
+If any box is unchecked, repeat the relevant module before starting Mastery.
+
+---
+
+## Mastery retrospective
+
+- [ ] I can design a public Rust API with clear ownership and error boundaries
+- [ ] I can read and modify a real renderer without guessing at the coordinate math
+- [ ] I can write a raster compositor with tests and benchmarks
+- [ ] I can build an interactive canvas view with pan, zoom, and a frame budget
+- [ ] I can explain the difference between CPU rasterization and a GPU pipeline
+- [ ] I can write async code with cancellation, timeouts, and backpressure
+- [ ] I can use `unsafe` and FFI with documented safety contracts
+- [ ] I can profile a Rust program and find the real bottleneck
+- [ ] I can build and package a Tauri app with a plugin
+- [ ] I have a tested, documented Mastery project

@@ -1,0 +1,15 @@
+[package]
+name = "graphics-examples"
+version = "0.1.0"
+edition = "2021"
+description = "Tested raster and tile compositing examples for the Learn Rust Mastery track."
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[dev-dependencies]
+criterion = "0.5"
+
+[[bench]]
+name = "compose"
+harness = false

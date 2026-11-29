@@ -1,147 +1,169 @@
-# Learn Rust in 12 Weeks
+# Learn Rust: Expert to Mastery
 
-A personalized, evidence-based course to take you from zero Rust to a **proficient contributor** — the level where you can read a core crate like Tauri's, write idiomatic code, and make real contributions to a major open-source Rust project.
+A two-milestone Rust course for an experienced programmer. The first milestone builds core-language fluency in 30 sessions. The second adds advanced type-system work, rendering, async systems, unsafe boundaries, and desktop architecture.
 
-**Your profile (from our conversation):**
+**Your profile:**
 
 - CS degree; strong in **Java, Python, TypeScript**
-- Completely new to Rust
-- **30 minutes / day** to practice
-- Prefers **hands-on** work with theory and syntax explained
+- New to Rust
+- **45 minutes per day**
+- Learns best by typing code, predicting behavior, and reading compiler errors
 - Linux
-- 12-week timeline
 
 ---
 
-## What "proficient" means here
+## The two milestones
 
-By the end you should be able to:
+| Milestone | Time | Outcome |
+|-----------|------|---------|
+| [Expert](MILESTONES.md#milestone-1--expert) | 30 sessions × 45 min | Read and write idiomatic core Rust; build a tested CLI |
+| [Mastery](MILESTONES.md#milestone-2--mastery) | 8–10 weeks × 45–60 min | Advanced type system, graphics rendering, async, unsafe, Tauri |
 
-1. **Read** a large Rust codebase (Tauri, ripgrep, serde) and trace how it works.
-2. **Write** idiomatic Rust: ownership-aware code, error handling with `Result`, iterator-based logic, trait-based polymorphism, tested and documented.
-3. **Use** the advanced tools safely: `unsafe`, FFI, async/`tokio`, smart pointers — understanding *why* they exist, not just how.
-4. **Contribute**: navigate `cargo`/workspaces, run test suites, follow a contributing guide, and make a pull request.
+The full rationale, exit criteria, and module map live in **[MILESTONES.md](MILESTONES.md)**.
 
-The capstone in **Week 12** is a real Tauri app with a plugin, which exercises all of these.
+### What "Expert" means here
 
----
+Expert means expert in the core language, not in every crate and domain. By the end of the 30 sessions you should be able to read a core crate, write ownership-aware code, model data with structs and enums, handle errors as values, use iterators and traits, write tests, and build a small CLI without fighting the borrow checker.
 
-## How this course is built (read this first)
+Thirty sessions at 45 minutes is about 22 hours. That is enough for core fluency. It is not enough for graphics rendering, unsafe/FFI, advanced async, or desktop application architecture. Those are Mastery work, and the course says so instead of pretending otherwise.
 
-The structure comes from research on how people actually learn programming languages well. The short version:
+### Where graphics rendering goes
 
-- **You test yourself constantly** (retrieval practice beats re-reading).
-- **You space out your practice** (each session starts with a recall quiz; each week starts with a review).
-- **You interleave topics** (review days mix last week's concepts with this week's).
-- **You do deliberate practice** (exercises slightly beyond your comfort zone, with the compiler as your coach).
-- **You build on what you know** (every concept is mapped from Java/Python/TS).
-- **You write by hand, not by autocomplete** (muscle memory + you learn to read compiler errors).
+Graphics rendering is in **Mastery Modules 2 and 3**. It needs ownership of pixel buffers, lifetimes, traits, fallible image decoding, frame-budget discipline, and a GUI event loop. Coldfront is the reference project:
 
-Full explanation of the science and how it's applied: **[HOW-YOU-LEARN.md](HOW-YOU-LEARN.md)**.
+- Raster core: `~/Projects/github/drmaas/coldfront/crates/coldfront-core/src/radar.rs`
+- Relief renderer: `~/Projects/github/drmaas/coldfront/crates/coldfront-core/src/relief.rs`
+- Canvas and app: `~/Projects/github/drmaas/coldfront/apps/cosmic-coldfront/src/view.rs`, `app.rs`, `mapload.rs`
+
+Coldfront uses CPU raster composition plus the iced canvas inside libcosmic. Raw wgpu is an optional stretch after the CPU path.
 
 ---
 
 ## Getting started
 
-1. Follow **[SETUP.md](SETUP.md)** — install the Rust toolchain, editor, and Tauri's Linux dependencies. (~30–60 min, one time.)
-2. Read **[HOW-YOU-LEARN.md](HOW-YOU-LEARN.md)** — 10 minutes that will make every session more effective.
-3. Open **[progress.md](progress.md)** — this is your daily log and spaced-repetition tracker. Fill it in at the end of every session.
-4. Start **[weeks/week-01.md](weeks/week-01.md)**.
+1. Follow **[SETUP.md](SETUP.md)** for the base toolchain. Mastery setup is separate and can wait.
+2. Read **[HOW-YOU-LEARN.md](HOW-YOU-LEARN.md)**. It explains the retrieval, spacing, and deliberate-practice rules the schedule uses.
+3. Open **[progress.md](progress.md)**. Fill it in at the end of every session.
+4. Start **[expert/module-01-foundations.md](expert/module-01-foundations.md)**.
 
 ---
 
-## The weekly rhythm
+## The daily rhythm
 
-Each week has **5 practice days (~30 min)** plus a **weekend checkpoint (~15–20 min)**. You can shift days around; the important rule is *one concept per session* and *never skip the recall quiz*.
+Every Expert session uses the same 45-minute shape:
 
-**Every 30-minute session:**
+| Time | Activity | Why |
+|------|----------|-----|
+| 0–5 min | **Recall** yesterday's idea from memory | Retrieval practice beats re-reading |
+| 5–15 min | **Theory**, mapped to Java/Python/TS | Build on what you know |
+| 15–40 min | **Practice**: write, predict, break, fix | Deliberate practice with the compiler as coach |
+| 40–45 min | **Reflect** in `progress.md` | Feynman technique; schedules the next review |
 
-| Time | What | Why |
-|------|------|-----|
-| 0–3 min | **Recall quiz** — write down yesterday's key idea from memory | Retrieval practice; defeats the "illusion of competence" |
-| 3–15 min | **Theory + syntax**, mapped to Java/Python/TS | Transfer: build on what you know |
-| 15–27 min | **Hands-on exercise** — write code, predict output, break code | Deliberate practice; the compiler is your coach |
-| 27–30 min | **Reflect** — 2–3 sentences in `progress.md`; note what confused you | Feynman technique; schedules your next review |
-
-**Every weekend:** a short checkpoint — take that week's [quiz](quizzes/README.md) (closed-book, then check the answers), redo one exercise from scratch, update your concept map.
+Every fifth session is an integration exercise and a short quiz. On those sessions, split the 25-minute practice block: about 10 minutes for integration and 15 minutes for the quiz. Every module ends with a checkpoint, not a new concept.
 
 ---
 
-## The 12 weeks at a glance
+## Expert at a glance
 
-| Week | Theme | Core areas covered |
-|------|-------|--------------------|
-| 1 | Syntax, types, control flow, Cargo | Reading/writing Rust, tooling |
-| 2 | **Ownership, borrowing, lifetimes-lite** | The heart of Rust; why it's safe |
-| 3 | Structs, enums, pattern matching | Modeling data; algebraic types |
-| 4 | Error handling | `Result`, `?`, custom errors |
-| 5 | Collections, iterators, functional style | Idiomatic data processing |
-| 6 | Traits, trait objects, closures | Polymorphism; plugin-shaped code |
-| 7 | Modules, crates, testing, docs | Project structure; contribution skills |
-| 8 | Smart pointers, lifetimes deep dive, memory, unsafe-lite | What's under the hood |
-| 9 | Concurrency & async | Threads, channels, tokio |
-| 10 | FFI, unsafe, systems programming | The "core library" skill set |
-| 11 | Reading open source + Tauri deep dive | Contributor workflow |
-| 12 | **Capstone**: a real Tauri app + plugin | Everything, integrated |
+| Module | Sessions | Theme |
+|--------|----------|-------|
+| [1. Foundations](expert/module-01-foundations.md) | 1–5 | Cargo, syntax, control flow, strings, structs, enums, pattern matching |
+| [2. Ownership and errors](expert/module-02-ownership-errors.md) | 6–10 | Moves, borrowing, lifetimes, `Result`, custom errors |
+| [3. Collections and iterators](expert/module-03-collections-iterators.md) | 11–15 | `Vec`, `HashMap`, iterator chains, closures, generics |
+| [4. Traits and architecture](expert/module-04-traits-architecture.md) | 16–20 | Traits, trait objects, modules, crates, tests, docs |
+| [5. Memory and concurrency](expert/module-05-memory-concurrency.md) | 21–25 | Smart pointers, lifetimes in practice, threads, channels, async basics |
+| [6. Expert project](expert/module-06-project.md) | 26–30 | Design, build, test, and document the ClipNote CLI |
+
+The Expert project is the ClipNote core library plus a command-line interface. It reuses the tested logic in `examples/src/capstone.rs` and drops the Tauri layer.
+
+---
+
+## Mastery at a glance
+
+| Module | Theme |
+|--------|-------|
+| [1. Advanced Rust and API design](mastery/m01-advanced-rust.md) | Lifetimes, variance, GATs, macros, error architecture, semver |
+| [2. Graphics I: raster](mastery/m02-graphics-raster.md) | RGBA, alpha, `image`, compositing, scaling, tile math, caching |
+| [3. Graphics II: interactive and 3D](mastery/m03-graphics-interactive.md) | iced/libcosmic, canvas, input, redraw budgets, heightfields |
+| [4. Async and concurrency](mastery/m04-async-concurrency.md) | Futures, `Pin`, streams, tokio, cancellation, tracing |
+| [5. Systems](mastery/m05-systems.md) | Unsafe contracts, FFI, memory layout, profiling |
+| [6. Desktop and Tauri](mastery/m06-desktop-tauri.md) | Commands, state, IPC, plugins, capabilities, packaging |
+| [7. Mastery project](mastery/m07-project.md) | Radar renderer, Coldfront contribution, or ClipNote Tauri |
 
 ---
 
 ## Rules that will save you weeks
 
-1. **Turn on `clippy --pedantic` from day one** and follow its suggestions. It's a free Rust expert reviewing your code.
-2. **Type code by hand.** No autocomplete, no AI, no copy-paste while learning. If you can't type it, you haven't internalized it.
-3. **Read the error messages.** Rust's compiler errors are famously good — often the fix is spelled out. Read them like a small meditation.
-4. **Write tiny programs.** One `main.rs` per concept, not one giant tutorial repo. Throw most of your code away.
-5. **Don't use `async` before Week 9.** The ownership model must come first; async adds a second set of rules on top.
-6. **Use `String`, `.clone()`, `.unwrap()` generously at first.** You'll refactor later — refactoring is where Rust shines.
-7. **When stuck, walk away.** A shower or a walk often solves the borrow-checker problem. Frustration means a knowledge gap, not a personal failure.
+1. **Turn on `clippy --pedantic` from day one.** It is a free expert review. Fix what it flags instead of arguing with it.
+2. **Type code by hand.** No autocomplete, no AI, no copy-paste while learning. If you cannot type it, you have not internalized it.
+3. **Read the error messages.** Rust's compiler often spells out the fix. Read the whole message before changing code.
+4. **Write tiny programs.** One `main.rs` per concept. Throw most of them away.
+5. **Do not reach for async before Module 5.** Ownership comes first. Async adds a second set of rules on top.
+6. **Use `String`, `.clone()`, and `.unwrap()` generously at first.** Refactor later. Refactoring is where Rust starts to feel good.
+7. **When stuck, walk away.** A ten-minute break often solves a borrow-checker problem. Frustration means a missing model, not a personal failure.
+8. **Do not learn a new domain and a new language at the same time.** Expert uses small programs you already understand. Mastery adds the domain work.
 
 ---
 
-## Resources you'll reference (all free except two)
+## Resources
 
-- **The Rust Book** (official, free): https://doc.rust-lang.org/book/ — the reference text; read specific chapters as assigned.
-- **Rustlings** (interactive exercises, free): `cargo install rustlings` — small exercises tied to Book chapters.
+- **The Rust Book** (free): https://doc.rust-lang.org/book/
+- **Rustlings** (free): `cargo install rustlings`
 - **Rust by Example** (free): https://doc.rust-lang.org/rust-by-example/
-- **100 Exercises to Learn Rust** (Luca Palmieri, free/paid): https://rust-exercises.com — the style this course borrows for its exercises.
-- **Rust for Rustaceans** (Jon Gjengset, paid) — *after* the course, this is your next book to reach intermediate→advanced.
-- **Effective Rust** (David Drysdale, free online): https://effective-rust.com — idioms and best practices.
+- **100 Exercises to Learn Rust** (free/paid): https://rust-exercises.com
+- **Rust for Rustaceans** (paid): the intermediate-to-advanced book for after Expert
+- **Effective Rust** (free): https://effective-rust.com
 - **Google's Comprehensive Rust** (free): https://google.github.io/comprehensive-rust/
-- **Crust of Rust** (Jon Gjengset, free YouTube): deep dives on hard topics.
-- **Tauri docs**: https://v2.tauri.app — for the capstone.
+- **Crust of Rust** (free videos): https://www.youtube.com/playlist?list=PLqbS7AVVErFiWDOAVrPt7FYpwPJlebFPv
+- **Tauri docs**: https://v2.tauri.app
+- **iced docs**: https://docs.rs/iced
+- **libcosmic**: https://github.com/pop-os/libcosmic
+- **Coldfront**: `~/Projects/github/drmaas/coldfront`
 
 ---
 
 ## How to use this repo
 
-```
+```text
 learn-rust/
-├── README.md            ← you are here
-├── SETUP.md             ← one-time toolchain + Tauri setup
-├── HOW-YOU-LEARN.md     ← the research, and how it's applied
-├── progress.md          ← your daily log + spaced-repetition tracker
+├── README.md                 ← you are here
+├── MILESTONES.md             ← the two milestones, exit criteria, graphics rationale
+├── SETUP.md                  ← base setup, then Mastery setup
+├── HOW-YOU-LEARN.md          ← the research and how the schedule applies it
+├── progress.md               ← daily log, checklists, spaced repetition
+├── expert/
+│   ├── module-01-foundations.md ... module-06-project.md
+│   └── project.md            ← the Expert CLI spec
+├── mastery/
+│   ├── m01-advanced-rust.md ... m07-project.md
+│   └── projects/             ← Coldfront graphics and ClipNote Tauri specs
 ├── quizzes/
-│   ├── README.md        ← how to use the quiz bank (spacing rules)
-│   └── week-01.md ... week-12.md   ← one quiz + answer key per week
-├── examples/            ← every code example as tested Rust (cargo test)
-├── weeks/
-│   ├── week-01.md ... week-12.md   ← one file per week
-└── capstone/
-    └── capstone.md      ← the Week 12 project spec
+│   ├── expert/               ← one quiz per Expert module
+│   └── mastery/              ← one quiz per Mastery module
+├── examples/                 ← tested Rust examples for the core lessons
+├── graphics-examples/        ← tested raster and compositing examples
+├── anki/                     ← spaced-repetition deck
+└── archive/12-week/          ← the old 12-week, 30-minute course
 ```
 
-Work through the weeks in order. Don't skip weeks — each one builds on the last. If a week's material feels too easy, do your own stretch exercise; if it feels too hard, spend the weekend redoing the exercises before moving on. **Slow is steady, steady is fast.**
+Work through Expert in order. The modules build on each other. If a session feels too easy, add a harder variation to the exercise; if it feels too hard, repeat the previous session before moving on. Slow is steady, steady is fast.
 
 ---
 
-## Verified examples: every code example is tested
+## Verified examples
 
-Every code example in this course — from the week files, the quizzes, HOW-YOU-LEARN.md, and the capstone core — lives as real, compilable Rust in `examples/`, with `#[test]`s that **assert the documented behavior**. Nothing is "trust me, this works".
+Every core code example lives as real, compilable Rust in `examples/`, with `#[test]`s that assert the documented behavior. The graphics examples live in `graphics-examples/` and use the same rule.
 
 ```bash
 cd examples
-cargo test     # 102 tests, all green
-cargo clippy   # clean; capstone.rs also enforces clippy::pedantic
+cargo test
+cargo clippy --all-targets
+
+cd ../graphics-examples
+cargo test
+cargo clippy --all-targets
 ```
 
-See `examples/README.md` for how the examples map to each week, and how deliberately-broken examples (compile errors) and runtime panics are handled — each broken example is documented with its expected error, the corrected version is tested, and the `RefCell` double-borrow panic from Week 8 is a real `#[should_panic]` test.
+See [`examples/README.md`](examples/README.md) for the module mapping and the rules for deliberately broken examples. See [`graphics-examples/README.md`](graphics-examples/README.md) for the raster pipeline exercises.
+
+The old 12-week course is preserved in [`archive/12-week/`](archive/12-week/). It is useful for extra exercises and explanations, but its 30-minute schedule is no longer the plan.
