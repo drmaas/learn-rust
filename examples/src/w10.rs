@@ -26,7 +26,7 @@ pub fn raw_pointer_arithmetic() -> i32 {
 
 extern "C" {
     fn getpid() -> i32; // from libc (linked by default on Unix)
-    fn strlen(s: *const u8) -> usize;
+    fn strlen(s: *const std::ffi::c_char) -> usize;
 }
 
 /// Calling a foreign function is `unsafe`.
@@ -36,7 +36,7 @@ pub fn ffi_getpid() -> i32 {
 
 /// `s` must be NUL-terminated — the caller guarantees it.
 pub fn ffi_strlen(s: &[u8]) -> usize {
-    unsafe { strlen(s.as_ptr()) }
+    unsafe { strlen(s.as_ptr().cast()) }
 }
 
 /// `CString` is owned and NUL-terminated; it rejects embedded NUL bytes.

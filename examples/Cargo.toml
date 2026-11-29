@@ -2,7 +2,7 @@
 name = "course_examples"
 version = "0.1.0"
 edition = "2021"
-description = "Every code example from the Learn Rust in 12 Weeks course, as tested Rust."
+description = "Every core code example from the Learn Rust Expert track, as tested Rust."
 
 [dependencies]
 futures = "0.3"

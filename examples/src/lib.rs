@@ -1,13 +1,13 @@
 //! # Verified course examples
 //!
-//! Every code example from the **Learn Rust in 12 Weeks** course, implemented
+//! Every core code example from the **Learn Rust Expert** track, implemented
 //! as real, compilable Rust with `#[test]`s that assert the documented
 //! behavior. Run everything with `cargo test` from this directory.
 //!
-//! Modules map to course material:
+//! Modules preserve the original week numbers from the archived 12-week course:
 //! - [`learn`] — examples from HOW-YOU-LEARN.md
-//! - [`w1`] .. [`w12`] — one module per course week
-//! - [`capstone`] — the Week 12 ClipNote core library (Note, Store, search)
+//! - [`w1`] .. [`w12`] — lesson-library modules used by Expert and Mastery
+//! - [`capstone`] — the ClipNote core library (Note, Store, search)
 //!
 //! ## How deliberately-broken examples are handled
 //!
